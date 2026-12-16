@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get CentryAI</title>
+<meta name="robots" content="noindex,follow"/>
+<link rel="icon" type="image/svg+xml" href="/logo.svg"/>
+<!--
+  /get — the one link the app shares (yearly recap, and any future share).
+  Android → the Play Store listing, tagged with an install referrer so Play
+  Console shows which share brought the install. Everything else (iPhone,
+  desktop) → the homepage; iPhone lands on the waitlist, since the iOS app is
+  not on the App Store right now. When it returns, add the App Store branch
+  here and every link already shared starts working for iPhone too.
+
+  No analytics on this page: it is a pass-through, there is no moment to ask
+  for consent, and the Play referrer already measures what matters.
+-->
+<script>
+(function () {
+  var PLAY = "https://play.google.com/store/apps/details?id=com.centryai.app";
+  // ?ref= names the share source (e.g. "recap"). Allowlisted characters only —
+  // it is copied into the Play referrer, so nothing else may pass through.
+  var ref = (new URLSearchParams(location.search).get("ref") || "share")
+    .toLowerCase();
+  if (!/^[a-z0-9_-]{1,32}$/.test(ref)) ref = "share";
+  var ua = navigator.userAgent || "";
+  var target;
+  if (/Android/i.test(ua)) {
+    var referrer = "utm_source=" + ref + "&utm_medium=share&utm_campaign=" + ref;
+    target = PLAY + "&referrer=" + encodeURIComponent(referrer);
+  } else if (/iPhone|iPad|iPod/i.test(ua) ||
+             (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+    target = "/?ref=" + ref + "#waitlist";
+  } else {
+    target = "/?ref=" + ref;
+  }
+  location.replace(target);
+})();
+</script>
+<style>
+:root{--bg:#07090f;--fg:#eceef4;--fg2:#9a9db0;--accent:#675DF9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
+.wrap{max-width:360px}
+img{width:56px;height:56px;margin-bottom:16px}
+h1{font-size:1.3rem;margin-bottom:8px}
+p{color:var(--fg2);margin-bottom:22px;line-height:1.5}
+a.btn{display:block;padding:14px 18px;border-radius:14px;text-decoration:none;font-weight:700;margin-bottom:10px}
+.play{background:var(--accent);color:#fff}
+.home{border:1px solid rgba(255,255,255,.15);color:var(--fg)}
+</style>
+</head>
+<body>
+<!-- Shown only if the redirect above did not run (scripts off, or slow). -->
+<div class="wrap">
+  <img src="/logo.svg" alt="CentryAI"/>
+  <h1>CentryAI</h1>
+  <p>Find every subscription you pay for, and the ones you forgot.</p>
+  <a class="btn play" href="https://play.google.com/store/apps/details?id=com.centryai.app&amp;referrer=utm_source%3Dshare%26utm_medium%3Dshare%26utm_campaign%3Dshare">Get it on Google Play</a>
+  <a class="btn home" href="/">centryai.app</a>
+</div>
+</body>
+</html>

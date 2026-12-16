@@ -1,3 +1,9 @@
+# Share link used by the app (yearly recap): device-aware store redirect.
+[[redirects]]
+  from = "/get"
+  to = "/get.html"
+  status = 200
+
 [[redirects]]
   from = "/terms"
   to = "/terms.html"

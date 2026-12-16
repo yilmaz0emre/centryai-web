@@ -1063,5 +1063,20 @@
   <input type="text" name="source" />
 </form>
 <div id="root"></div>
+<script>
+/* Deep links like /#waitlist (the /get share redirect sends iPhones there):
+   React renders the sections after load, so the browser's own jump finds no
+   target. Wait for it, up to ~4 s, then scroll once. */
+(function () {
+  var id = location.hash.slice(1);
+  if (!/^[a-z-]{1,32}$/.test(id)) return;
+  var tries = 0;
+  (function seek() {
+    var el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (++tries < 40) setTimeout(seek, 100);
+  })();
+})();
+</script>
 </body>
 </html>
